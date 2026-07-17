@@ -17,6 +17,27 @@ implements OnModuleInit, OnModuleDestroy {
             adapter,
             log: process.env.NODE_ENV === 'development' ? ['query', 'info', 'warn', 'error'] : ['error'],
         });
+
+        const OnModuleInit = async () => {
+            await this.$connect();
+            console.log("Prisma connected to the database successfully.");
+        }
+        
+        const OnModuleDestroy = async () => {
+            await this.$disconnect();
+            console.log("Prisma disconnected from the database successfully.");
+        }
+
+        const cleanDatabase = async () => {
+            if (process.env.NODE_ENV === 'development') {
+                throw new Error('Database cleaning is not allowed in development mode.');
+            }
+
+            const models = Reflect.ownKeys(this).filter(
+                (key) => typeof modelKey === 'string' && !key.startsWith('_'),
+            )
+        }
+
     }
 
 }
